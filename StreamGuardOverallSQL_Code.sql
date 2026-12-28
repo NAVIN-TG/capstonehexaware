@@ -7,9 +7,9 @@ GO
 USE StreamGuardDB;
 GO
 
-/* =========================================================
+ =========================================================
    1. TABLES
-   ========================================================= */
+   ========================================================
 
 IF OBJECT_ID(N'dbo.Streamer', N'U') IS NULL
 BEGIN
@@ -115,10 +115,8 @@ BEGIN
 END;
 GO
 
-/* =========================================================
+* =========================================================
    2. SAMPLE DATA
-   Run this section only if the tables are empty.
-   Minimum 10 rows in each table and 200 ChatMessage rows.
    ========================================================= */
 
 IF NOT EXISTS (SELECT 1 FROM dbo.Streamer)
@@ -234,9 +232,9 @@ UNION ALL SELECT N'ModerationAction', COUNT(*) FROM dbo.ModerationAction
 UNION ALL SELECT N'BannedTerm', COUNT(*) FROM dbo.BannedTerm;
 GO
 
-/* =========================================================
+ =========================================================
    4. REPORT QUERIES
-   ========================================================= */
+   ========================================================= 
 
 -- Report 1: Total streams per streamer
 SELECT st.StreamerID, st.ChannelName, COUNT(s.StreamID) AS TotalStreams
@@ -268,9 +266,9 @@ GROUP BY Severity
 ORDER BY TotalTerms DESC;
 GO
 
-/* =========================================================
+ =========================================================
    5. VIEWS
-   ========================================================= */
+ ========================================================= 
 
 CREATE OR ALTER VIEW dbo.vw_StreamerDetails
 AS
@@ -298,9 +296,9 @@ FROM dbo.ModerationAction ma
 INNER JOIN dbo.ChatMessage cm ON cm.MessageID = ma.MessageID;
 GO
 
-/* =========================================================
+ =========================================================
    6. STORED PROCEDURES
-   ========================================================= */
+   ========================================================= 
 
 CREATE OR ALTER PROCEDURE dbo.usp_GetMessagesByStream
     @StreamID INT
@@ -457,10 +455,9 @@ SELECT * FROM dbo.vw_ChatMessageDetails;
 SELECT * FROM dbo.vw_ModerationReport;
 GO
 
-/* =========================================================
-   10. SQL SERVER AGENT JOB (OPTIONAL)
-   Execute this section in msdb context, if SQL Server Agent is available.
-   ========================================================= */
+  =========================================================
+   10. SQL SERVER AGENT JOB 
+   =========================================================
 
 USE msdb;
 GO
@@ -487,9 +484,9 @@ GO
 USE StreamGuardDB;
 GO
 
-/* =========================================================
+   =========================================================
    11. FINAL CHECKS
-   ========================================================= */
+   ========================================================= 
 
 SELECT name AS TableName
 FROM sys.tables
