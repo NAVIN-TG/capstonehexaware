@@ -1,16 +1,4 @@
-/*
-STREAMGUARD - COMPLETE SQL SERVER SCRIPT
-Database: StreamGuardDB
-Purpose: Sprint 1 database layer and the additional SQL tasks completed during practice.
 
-IMPORTANT:
-- This is a consolidated reference script.
-- It is designed for a NEW/EMPTY StreamGuardDB database.
-- If you already populated your database using the earlier step-by-step scripts,
-  do NOT rerun the sample-data INSERT section, or you will create duplicates.
-- Run sections in order. SQL Server Agent job creation requires SQL Server Agent
-  to be installed and running, and suitable permissions.
-*/
 
 IF DB_ID(N'StreamGuardDB') IS NULL
     CREATE DATABASE StreamGuardDB;
